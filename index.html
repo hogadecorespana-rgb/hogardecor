@@ -105,6 +105,11 @@ input[type="search"] {
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { font: 500 14px var(--font-body); color: var(--accent); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
 .tag:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ph img { cursor: zoom-in; }
+.med { font-size: 14px; margin: 0; }
+#lb { position: fixed; inset: 0; z-index: 20; background: rgba(5,10,25,.94); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+#lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#lbx { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #0f1b3d; font-size: 26px; line-height: 1; cursor: pointer; }
 footer { color: var(--muted); font-size: 13px; padding-block: 32px 0; }
 #cart { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
 #cart .inner { max-width: 1040px; margin-inline: auto; display: flex; flex-direction: column; gap: 10px; }
@@ -172,7 +177,7 @@ const CONFIG = {
   pied: "Envíos a toda España. Salón, cocina, jardín, menaje y electrodomésticos. Respondemos por WhatsApp, normalmente en el mismo día."
 };
 const PRODUITS = [
-  { id: 1, nom: "Cama abatible 160x200 con sofá antracita", cat: "Camas abatibles", prix: 4606, desc: "Conjunto completo con estantes y columnas de almacenaje en roble Kaiserberg.", imgs: ["lit-m1-anthracite"] },
+  { id: 1, nom: "Cama abatible 160x200 con sofá antracita", cat: "Camas abatibles", prix: 4606, desc: "Conjunto completo con estantes y columnas de almacenaje en roble Kaiserberg.", med: "160 x 200 cm", imgs: ["lit-m1-anthracite"] },
   { id: 2, nom: "Cama abatible horizontal nogal con sofá", cat: "Camas abatibles", prix: null, desc: "Acabado nogal, estantería lateral y sofá de dos plazas gris claro. Fotos cerrada, en el salón y abierta.", imgs: ["lit-noyer-ferme", "lit-noyer-salon", "lit-noyer-ouvert"] },
   { id: 3, nom: "Cama abatible vertical blanca con sofá", cat: "Camas abatibles", prix: 3999, desc: "Estantes con puertas, sofá y somier de láminas. Acabado blanco; en la foto, versión roble.", imgs: ["lit-blanc-vert", "lit-chene-bleu", "lattes"] },
   { id: 4, nom: "Cama abatible roble con sofá verde salvia", cat: "Camas abatibles", prix: null, desc: "Frente de roble claro, almacenaje lateral y sofá de dos plazas.", imgs: ["lit-chene-vert"] },
@@ -221,7 +226,7 @@ function renderGrid() {
     '<article class="card" data-pid="' + p.id + '"><div class="ph"><img src="' + src(p.imgs[0]) + '" alt="' + esc(p.nom) + '" loading="lazy"></div>' +
     (p.imgs.length > 1 ? '<div class="th">' + p.imgs.map((m, i) => '<button type="button" data-th="' + i + '" aria-label="Foto ' + (i + 1) + '" aria-current="' + (i === 0) + '"><img src="' + src(m) + '" alt=""></button>').join("") + "</div>" : "") +
     '<div class="body"><span class="cat">' + esc(p.cat) + '</span><h2 class="name">' + esc(p.nom) + "</h2>" +
-    '<p class="desc">' + esc(p.desc) + "</p><div class=\"price\">" + prix(p.prix) + "</div>" +
+    '<p class="desc">' + esc(p.desc) + "</p>" + (p.med ? '<p class="med"><strong>Medidas:</strong> ' + esc(p.med) + "</p>" : "") + "<div class=\"price\">" + prix(p.prix) + "</div>" +
     '<div class="actions"><a class="btn small" target="_blank" rel="noopener" href="' + esc(wa("Hola, me interesa: " + p.nom + (p.prix != null ? " (" + fmt.format(p.prix) + ")" : "") + ". ¿Está disponible?")) + '">Consultar</a>' +
     '<button class="btn ghost small" type="button" data-add="' + p.id + '">Añadir</button></div></div></article>'
   ).join("");
@@ -246,7 +251,13 @@ function renderCart() {
   $("send").href = wa("Hola " + CONFIG.nom + ", quisiera pedir:\n" + lignes.join("\n") + "\nTotal: " + fmt.format(total) + (surDemande ? " + artículos a consultar" : "") + "\n¡Gracias!");
 }
 
+const lb = document.getElementById("lb");
+const closeLb = () => { lb.hidden = true; };
+lb.addEventListener("click", closeLb);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 document.addEventListener("click", (e) => {
+  const im = e.target.closest(".ph img");
+  if (im) { document.getElementById("lbi").src = im.src; document.getElementById("lbi").alt = im.alt; lb.hidden = false; return; }
   const t = e.target.closest("button");
   if (!t) return;
   if (t.dataset.cat) {
@@ -269,5 +280,6 @@ renderGrid();
 renderCart();
 </script>
 
+<div id="lb" hidden><button id="lbx" type="button" aria-label="Cerrar">×</button><img id="lbi" alt=""></div>
 </body>
 </html>
