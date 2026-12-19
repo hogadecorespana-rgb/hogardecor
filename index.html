@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hogar Decor</title>
+<meta name="description" content="Catálogo en línea en español de la tienda Hogar Decor: camas abatibles, camas armario y sofás cama. Los clientes ven las fotos, filtran por categoría, llenan un carrito y envían su pedido o consulta por WhatsApp con el mensaje ya escrito. Página clara pensada para el móvil. También llamada tienda de muebles que ahorran espacio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+/* Concept : vitrine de meubles aux couleurs du logo (bleu nuit et or), photos en grille, barre de commande fixée en bas */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #0f1b3d;
+  --muted: #55607a;
+  --line: #d8dde8;
+  --accent: #14285a;
+  --accent-ink: #ffffff;
+  --gold: #b8913a;
+  --photo-bg: #e7eaf1;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1226; --surface: #131c37; --ink: #eaeefb; --muted: #9aa6c4; --line: #26304f;
+    --accent: #d6b25e; --accent-ink: #1a1405; --gold: #d6b25e; --photo-bg: #1a2442;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1226; --surface: #131c37; --ink: #eaeefb; --muted: #9aa6c4; --line: #26304f;
+  --accent: #d6b25e; --accent-ink: #1a1405; --gold: #d6b25e; --photo-bg: #1a2442;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { color-scheme: light; }
+body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 7rem;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin-inline: auto; }
+.note { background: var(--note-bg); color: var(--note-ink); font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-top: 12px; }
+header.bar {
+  border-bottom: 2px solid var(--gold);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px;
+}
+.brandwrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo { height: 44px; width: auto; flex: none; border-radius: 8px; background: #fff; padding: 2px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 600 15px var(--font-body); text-decoration: none; cursor: pointer;
+  border-radius: 10px; padding: 10px 16px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn:focus-visible, .chip:focus-visible, input:focus-visible, .qty button:focus-visible, .th button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { padding: 8px 12px; font-size: 14px; }
+h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 8px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 60ch; margin: 0 0 20px; }
+.tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+input[type="search"] {
+  width: 100%; font: 16px var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+}
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.chip {
+  flex: none; font: 500 14px var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.ph { aspect-ratio: 4 / 3; max-width: 100%; background: var(--photo-bg); overflow: hidden; }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.th { display: flex; gap: 6px; padding: 8px 14px 0; }
+.th button { width: 44px; height: 34px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; background: var(--photo-bg); }
+.th button[aria-current="true"] { border-color: var(--accent); }
+.th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.cat { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.name { font: 700 1.1rem var(--font-display); margin: 0; overflow-wrap: anywhere; }
+.desc { color: var(--muted); font-size: 14px; margin: 0; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; margin-top: auto; padding-top: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.actions .btn { flex: 1 1 auto; }
+.empty { color: var(--muted); padding: 32px 0; text-align: center; }
+.fabrics { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.fabrics img { display: block; width: 100%; max-width: 100%; border-radius: 10px; }
+.fabrics h2 { font: 700 1.3rem var(--font-display); margin: 0 0 6px; }
+.fabrics p { color: var(--muted); margin: 0 0 12px; }
+@media (max-width: 560px) { .fabrics { grid-template-columns: minmax(0, 1fr); } }
+.more { margin-top: 40px; }
+.more h2 { font: 700 1.3rem var(--font-display); margin: 0 0 6px; }
+.more p { color: var(--muted); margin: 0 0 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font: 500 14px var(--font-body); color: var(--accent); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.tag:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: 13px; padding-block: 32px 0; }
+#cart { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+#cart .inner { max-width: 1040px; margin-inline: auto; display: flex; flex-direction: column; gap: 10px; }
+#cart .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#lines { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#lines li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+#lines .t { min-width: 0; overflow-wrap: anywhere; }
+.qty { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.qty button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 16px; cursor: pointer; }
+.total { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: transform .15s; } .card:hover { transform: translateY(-2px); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  
+  <header class="bar">
+    <div class="brandwrap"><img class="logo" src="img/logo.png" alt=""><div class="brand" id="brand"></div></div>
+    <a class="btn small" id="contact" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </header>
+  <main>
+    <h1>Camas abatibles y sofás cama</h1>
+    <p class="lead">Elige tus muebles y pulsa Consultar o Pedir. WhatsApp se abre con tu mensaje ya escrito: solo tienes que enviarlo.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar un artículo" aria-label="Buscar un artículo">
+      <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Ningún artículo coincide con tu búsqueda.</p>
+    <section class="more" aria-labelledby="mt">
+      <h2 id="mt">También disponible bajo pedido</h2>
+      <p>Pulsa un modelo para pedir presupuesto por WhatsApp.</p>
+      <div class="tags" id="more"></div>
+    </section>
+    <section class="fabrics" aria-labelledby="ft">
+      <img src="img/nuancier.jpg" alt="Muestrario de telas con sus referencias" loading="lazy">
+      <div>
+        <h2 id="ft">Telas a elegir</h2>
+        <p>Los sofás están disponibles en una amplia gama de colores. Pide el muestrario completo o una muestra.</p>
+        <a class="btn" id="fabricLink" target="_blank" rel="noopener">Pedir el muestrario</a>
+      </div>
+    </section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+
+<div id="cart" hidden>
+  <div class="inner">
+    <ul id="lines" hidden></ul>
+    <div class="row">
+      <button class="btn ghost small" id="toggle" type="button" aria-expanded="false"></button>
+      <span class="total" id="total"></span>
+      <a class="btn" id="send" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== À MODIFIER ===== */
+const CONFIG = {
+  nom: "Hogar Decor",
+  numero: "34671669548",          // número de WhatsApp con prefijo, sin + ni espacios. España: 34XXXXXXXXX
+  devise: "EUR",
+  pied: "Envíos a toda España. Salón, cocina, jardín, menaje y electrodomésticos. Respondemos por WhatsApp, normalmente en el mismo día."
+};
+const PRODUITS = [
+  { id: 1, nom: "Cama abatible 160x200 con sofá antracita", cat: "Camas abatibles", prix: 4606, desc: "Conjunto completo con estantes y columnas de almacenaje en roble Kaiserberg.", imgs: ["lit-m1-anthracite"] },
+  { id: 2, nom: "Cama abatible horizontal nogal con sofá", cat: "Camas abatibles", prix: null, desc: "Acabado nogal, estantería lateral y sofá de dos plazas gris claro. Fotos cerrada, en el salón y abierta.", imgs: ["lit-noyer-ferme", "lit-noyer-salon", "lit-noyer-ouvert"] },
+  { id: 3, nom: "Cama abatible vertical blanca con sofá", cat: "Camas abatibles", prix: 3999, desc: "Estantes con puertas, sofá y somier de láminas. Acabado blanco; en la foto, versión roble.", imgs: ["lit-blanc-vert", "lit-chene-bleu", "lattes"] },
+  { id: 4, nom: "Cama abatible roble con sofá verde salvia", cat: "Camas abatibles", prix: null, desc: "Frente de roble claro, almacenaje lateral y sofá de dos plazas.", imgs: ["lit-chene-vert"] },
+  { id: 5, nom: "Cama abatible blanca con sofá beige", cat: "Camas abatibles", prix: null, desc: "Frente blanco sobrio, sofá beige de tela.", imgs: ["lit-blanc-beige"] },
+  { id: 6, nom: "Cama armario blanca con sofá mostaza", cat: "Camas abatibles", prix: null, desc: "Armario de dos puertas con cajones, cama abatible y sofá de terciopelo mostaza.", imgs: ["lit-armoire-moutarde"] },
+  { id: 7, nom: "Cama individual abatible con armario", cat: "Camas abatibles", prix: null, desc: "Cama individual integrada en un armario blanco y roble, con almacenaje en altura.", imgs: ["lit-vertical-armoire"] },
+  { id: 8, nom: "Cama individual con cajones", cat: "Camas individuales y almacenaje", prix: null, desc: "Grandes cajones y hueco abierto bajo el somier, cabecero de tela.", imgs: ["lit-tiroirs"] },
+  { id: 9, nom: "Sofá cama gris acanalado", cat: "Sofás cama", prix: null, desc: "El asiento se despliega como cama, acabado acanalado.", imgs: ["canape-cote-ferme", "canape-cote-ouvert"] },
+  { id: 10, nom: "Sofá cama de terciopelo gris claro", cat: "Sofás cama", prix: null, desc: "Banco extensible con tiradores de cinta.", imgs: ["canape-velours"] },
+  { id: 11, nom: "Sofá cama de dos plazas con cajón", cat: "Sofás cama", prix: null, desc: "Dos plazas que se abre como cama individual supletoria. Fotos cerrado y abierto.", imgs: ["canape-deux-etats"] },
+  { id: 12, nom: "Sofá cama beige con asiento extensible", cat: "Sofás cama", prix: null, desc: "Tela beige, asiento extensible, cojines incluidos.", imgs: ["canape-beige"] },
+  { id: 13, nom: "Sofá cama con colchón", cat: "Sofás cama", prix: null, desc: "Mecanismo desplegable con colchón, para dormir de verdad.", imgs: ["canape-matelas-ouvert"] }
+];
+const AUTRES = [
+  "Cama abatible individual (90x190 o 105x190)", "Cama abatible doble (135x190 o 150x190)", "Cama abatible con escritorio",
+  "Literas abatibles", "Cama nido", "Canapé abatible", "Cama compacta con cajones",
+  "Armario de puertas correderas", "Cómoda o sinfonier", "Mesita de noche",
+  "Mesa de centro elevable", "Mueble de TV modular", "Escritorio compacto"
+];
+/* ====================== */
+
+const fmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: CONFIG.devise });
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const wa = (text) => "https://wa.me/" + CONFIG.numero.replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+const prix = (p) => (p == null ? "A consultar" : fmt.format(p));
+const src = (n) => "img/" + n + ".jpg";
+
+let cat = "Todo", q = "", open = false;
+const cart = {};
+
+$("brand").textContent = CONFIG.nom;
+$("foot").textContent = CONFIG.pied;
+$("contact").href = wa("Hola " + CONFIG.nom + ", tengo una pregunta.");
+$("fabricLink").href = wa("Hola, ¿pueden enviarme el muestrario de telas o una muestra?");
+
+$("more").innerHTML = AUTRES.map((t) => '<a class="tag" target="_blank" rel="noopener" href="' + esc(wa("Hola, quisiera un presupuesto de: " + t + ".")) + '">' + esc(t) + "</a>").join("");
+
+const cats = ["Todo", ...new Set(PRODUITS.map((p) => p.cat))];
+$("chips").innerHTML = cats.map((c) => '<button class="chip" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>").join("");
+
+function renderGrid() {
+  const n = q.trim().toLowerCase();
+  const list = PRODUITS.filter((p) => (cat === "Todo" || p.cat === cat) && (!n || (p.nom + " " + p.desc).toLowerCase().includes(n)));
+  $("grid").innerHTML = list.map((p) =>
+    '<article class="card" data-pid="' + p.id + '"><div class="ph"><img src="' + src(p.imgs[0]) + '" alt="' + esc(p.nom) + '" loading="lazy"></div>' +
+    (p.imgs.length > 1 ? '<div class="th">' + p.imgs.map((m, i) => '<button type="button" data-th="' + i + '" aria-label="Foto ' + (i + 1) + '" aria-current="' + (i === 0) + '"><img src="' + src(m) + '" alt=""></button>').join("") + "</div>" : "") +
+    '<div class="body"><span class="cat">' + esc(p.cat) + '</span><h2 class="name">' + esc(p.nom) + "</h2>" +
+    '<p class="desc">' + esc(p.desc) + "</p><div class=\"price\">" + prix(p.prix) + "</div>" +
+    '<div class="actions"><a class="btn small" target="_blank" rel="noopener" href="' + esc(wa("Hola, me interesa: " + p.nom + (p.prix != null ? " (" + fmt.format(p.prix) + ")" : "") + ". ¿Está disponible?")) + '">Consultar</a>' +
+    '<button class="btn ghost small" type="button" data-add="' + p.id + '">Añadir</button></div></div></article>'
+  ).join("");
+  $("empty").hidden = list.length > 0;
+}
+
+function renderCart() {
+  const items = PRODUITS.filter((p) => cart[p.id]);
+  const count = items.reduce((s, p) => s + cart[p.id], 0);
+  $("cart").hidden = count === 0;
+  if (!count) { open = false; return; }
+  const total = items.reduce((s, p) => s + (p.prix || 0) * cart[p.id], 0);
+  const surDemande = items.some((p) => p.prix == null);
+  $("toggle").textContent = "Carrito (" + count + ")";
+  $("toggle").setAttribute("aria-expanded", open);
+  $("total").textContent = fmt.format(total) + (surDemande ? " + a consultar" : "");
+  $("lines").hidden = !open;
+  $("lines").innerHTML = items.map((p) =>
+    '<li><span class="t">' + esc(p.nom) + " · " + prix(p.prix) + '</span><span class="qty"><button type="button" data-dec="' + p.id + '" aria-label="Quitar uno">−</button><span>' + cart[p.id] + '</span><button type="button" data-inc="' + p.id + '" aria-label="Añadir uno">+</button></span></li>'
+  ).join("");
+  const lignes = items.map((p) => "- " + cart[p.id] + " × " + p.nom + (p.prix != null ? " (" + fmt.format(p.prix * cart[p.id]) + ")" : " (a consultar)"));
+  $("send").href = wa("Hola " + CONFIG.nom + ", quisiera pedir:\n" + lignes.join("\n") + "\nTotal: " + fmt.format(total) + (surDemande ? " + artículos a consultar" : "") + "\n¡Gracias!");
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.cat) {
+    cat = t.dataset.cat;
+    document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === cat));
+    renderGrid();
+  } else if (t.dataset.th) {
+    const card = t.closest(".card");
+    const p = PRODUITS.find((x) => String(x.id) === card.dataset.pid);
+    card.querySelector(".ph img").src = src(p.imgs[+t.dataset.th]);
+    card.querySelectorAll(".th button").forEach((b) => b.setAttribute("aria-current", b === t));
+  } else if (t.dataset.add) { cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1; renderCart(); }
+  else if (t.dataset.inc) { cart[t.dataset.inc]++; renderCart(); }
+  else if (t.dataset.dec) { if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; renderCart(); }
+  else if (t.id === "toggle") { open = !open; renderCart(); }
+});
+$("q").addEventListener("input", (e) => { q = e.target.value; renderGrid(); });
+
+renderGrid();
+renderCart();
+</script>
+
+</body>
+</html>
